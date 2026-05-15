@@ -1,0 +1,21 @@
+<div class="row">
+    <div class="col-md-2">
+        <nav class="navbar navbar-dark bg-dark">
+            <div class="container myc">
+                <h2 class="text-white">welcome </h2>
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a routerLink="/user/view" class="nav-link">Products</a></li>
+                    <li class="nav-item"><a routerLink="/user/orders" class="nav-link">View Orders</a></li>
+                    <li class="nav-item"><a routerLink="/user/wishlist" class="nav-link">Wishlist</a></li>
+                    <li class="nav-item"><a routerLink="/user/cart" class="nav-link">
+                        Cart <span class="badge bg-danger">{{len}}</span> </a></li>
+           
+                    <li class="nav-item"><a  routerLink="" class="nav-link" (click)="logout()">Logout</a></li>
+                </ul>
+            </div>
+        </nav>
+    </div>
+    <div class="col-md-10">
+        <router-outlet></router-outlet>
+    </div>
+</div>

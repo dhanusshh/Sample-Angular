@@ -1,0 +1,59 @@
+<div class="row" *ngIf="products;else elseBlock">
+    <div class="col-md-4" *ngFor="let d of products">
+        <div class="card">
+            <div class="card-header">
+                <img [src]="d.productImage" height="150" width="200" alt="">
+                <h4>{{d.productName}}</h4>
+            </div>
+            <div class="card-body">
+                <p>{{d.productDescription}}</p>
+                <h5>Price {{d.productPrice | currency:"INR"}}</h5>
+            </div>
+            <div class="card-footer">
+                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#ordermodal" (click)="storeOrder(d)">Buy Now</button>
+            </div>
+        </div>
+    </div>
+</div>
+<ng-template #elseBlock>
+    <h4>Cart is Empty</h4>
+</ng-template>
+
+
+<div class="modal fade" id="ordermodal">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1>Order Now</h1>
+                <button class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="" class="form-label">username</label>
+                    <input type="text" name="" [(ngModel)]="username" disabled="" id="" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label for="" class="form-label">email</label>
+                    <input type="text" name="" [(ngModel)]="email" id="" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label for="" class="form-label">phone</label>
+                    <input type="text" name="" [(ngModel)]="phone" id="" class="form-control">
+                </div>
+
+                <div class="form-group">
+                    <label for="" class="form-label">Address</label>
+                    <textarea name="" [(ngModel)]="address" class="form-control" id=""></textarea>
+                </div>
+                <p>All orders are open for COD</p>
+                <div class="form-group">
+                    <button type="submit" class="btn btn-primary" data-bs-dismiss="modal" (click)="placeOrder()">Place order</button>
+                </div>
+
+
+
+
+            </div>
+        </div>
+    </div>
+</div>

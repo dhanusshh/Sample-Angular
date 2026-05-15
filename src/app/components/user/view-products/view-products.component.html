@@ -1,0 +1,16 @@
+<div class="row">
+    <div class="col-md-4" *ngFor="let d of data">
+    <a (click)="gotodetails(d.productId)">
+        <div class="card">
+        <div class="card-header">
+            <img [src]="d.productImage" height="150" width="200" alt="">
+            <h4>{{d.productName}}</h4>
+        </div>
+        <div class="card-body">
+            <p>{{d.productDescription}}</p>
+            <h5>Price {{d.productPrice}}</h5>
+        </div>
+    </div>
+    </a>
+</div>
+</div>

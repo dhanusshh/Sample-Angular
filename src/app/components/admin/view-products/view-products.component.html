@@ -1,0 +1,14 @@
+<div class="row">
+    <div class="col-md-4" *ngFor="let d of data">
+    <div class="card">
+        <div class="card-header">
+            <img [src]="d.image" height="150" width="200" alt="">
+            <h4>{{d.name}}</h4>
+        </div>
+        <div class="card-body">
+            <p>{{d.description}}</p>
+            <h5>Price {{d.price | currency:"INR"}}</h5>
+        </div>
+    </div>
+</div>
+</div>
